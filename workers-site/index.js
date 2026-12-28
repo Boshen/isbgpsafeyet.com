@@ -95,7 +95,7 @@ addEventListener('fetch', event => {
 
 async function handleEvent(event) {
   const url = new URL(event.request.url)
-  let options = {}
+  const options = {}
 
   try {
     if (DEBUG) {
@@ -137,12 +137,14 @@ async function handleEvent(event) {
     // if an error is thrown try to serve the asset at 404.html
     if (!DEBUG) {
       try {
-        let notFoundResponse = await getAssetFromKV(event, {
+        const notFoundResponse = await getAssetFromKV(event, {
           mapRequestToAsset: req => new Request(`${new URL(req.url).origin}/404.html`, req),
         })
 
-        return new Response(notFoundResponse.body, { ...notFoundResponse, status: 404, headers: {'Content-Type': 'text/html'}})
-      } catch (e) {}
+        return new Response(notFoundResponse.body, { status: 404, headers: {'Content-Type': 'text/html'}})
+      } catch {
+        // Fall through to the 500 response below.
+      }
     }
 
     return new Response(e.message || e.toString(), { status: 500 })
@@ -185,7 +187,7 @@ function template(rows) {
 
   function each(value, func) {
     let out = ''
-    for (let key in value) {
+    for (const key in value) {
       out += func(value[key], key)
     }
     return out

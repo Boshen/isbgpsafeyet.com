@@ -15,7 +15,7 @@ describe('Operators', function() {
     const OPERATORS_STRING = fs.readFileSync(path.join(__dirname, '..', 'data', 'operators.csv'), {encoding: 'utf-8'});
     const OPERATORS = parseCSV(OPERATORS_STRING);
 
-    let seen = new Set();
+    const seen = new Set();
 
     const HAS_DUPLICATES = OPERATORS.some(function(currentObject) {
       return seen.size === seen.add(currentObject.asn).size;
