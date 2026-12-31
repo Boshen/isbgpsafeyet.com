@@ -2,6 +2,16 @@ import cloudflare from '@cloudflare/oxlint-config/vite-plus'
 import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
+  run: {
+    tasks: {
+      // `npm start` runs this next to webpack and Wrangler, and opens the site when it is up.
+      dev: {
+        command: "while ! nc -z localhost 8787; do sleep 1; done; open 'http://localhost:8787'",
+        dependsOn: ['webpack-dev', 'wrangler-dev'],
+        cache: false,
+      },
+    },
+  },
   test: {
     dir: './test',
     // The tests use `describe`, `test` and `expect` without importing them.
