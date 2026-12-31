@@ -12,7 +12,8 @@
     "wrangler-whoami": "wrangler whoami",
     "start": "concurrently --kill-others-on-fail --names 'webpack ,wrangler' --prefix name --prefix-colors 'bgCyan.black,bgYellow.black' \"npm run webpack-dev\" \"npm run wrangler-dev\" \"while ! nc -z localhost 8787; do\nsleep 1\ndone; open 'http://localhost:8787'\"",
     "test": "vp test run",
-    "lint": "vp lint",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
     "lint-markdown": "markdownlint '**/*.md' --ignore node_modules --ignore dist"
   },
   "repository": {

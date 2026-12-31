@@ -20,6 +20,6 @@ jobs:
       - name: Run tests
         run: npm run test
       - name: Lint
-        run: npm run lint
+        run: npm run check
       - name: Lint markdown
         run: npm run lint-markdown

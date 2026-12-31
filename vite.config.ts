@@ -7,6 +7,10 @@ export default defineConfig({
     // The tests use `describe`, `test` and `expect` without importing them.
     globals: true,
   },
+  check: {
+    // The repo has no formatter.
+    fmt: false,
+  },
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
